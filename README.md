@@ -129,15 +129,15 @@ npm --prefix web run dev -- --mode phone --host 0.0.0.0 --port 5173 --strictPort
 
 ### ESP32-S3 固件
 
-目标板为微雪 **ESP32-S3-Touch-AMOLED-2.16**（CO5300 480 × 480 AMOLED、CST9220 触摸、QMI8658 六轴、ES8311 音频、AXP2101 电源管理，8 MB PSRAM / 16 MB Flash）。可烧录包在 [`deliverables/ESP32-S3-Touch-AMOLED-2.16/`](deliverables/ESP32-S3-Touch-AMOLED-2.16/README.md)：
+目标板为微雪 **ESP32-S3-Touch-AMOLED-2.16**（CO5300 480 × 480 AMOLED、CST9220 触摸、QMI8658 六轴、ES8311 音频、AXP2101 电源管理，8 MB PSRAM / 16 MB Flash）。可烧录包在 [`deliverables/ESP32-S3-Touch-AMOLED-2.16/`](deliverables/ESP32-S3-Touch-AMOLED-2.16/README.md)，提供已合并的单文件一键烧录镜像（命令行或乐鑫 Flash Download Tool / Web ESPTool 直接烧录至 `0x0`）：
 
 ```sh
 python -m esptool --chip esp32s3 --port COM4 --baud 921600 \
   write_flash --flash_mode dio --flash_size 16MB --flash_freq 80m \
-  0x0 bootloader.bin 0x8000 partition-table.bin 0x20000 exhibit-app.bin
+  0x0 ESP32-S3-Touch-AMOLED-2.16-merged.bin
 ```
 
-> 把 `COM4` 换成实际串口。分区表把应用分区扩大到 `0xFE0000`，**必须与应用一起烧录**；单独烧应用会因分区不足失败。
+> 把 `COM4` 换成实际串口。若使用分文件烧录，需同时烧录 `0x0 bootloader.bin`、`0x8000 partition-table.bin` 和 `0x20000 exhibit-app.bin`（分区表将应用分区扩大到 `0xFE0000`，单独烧应用会因空间不足失败）。
 
 从源码构建（ESP-IDF 5.5.3）：
 

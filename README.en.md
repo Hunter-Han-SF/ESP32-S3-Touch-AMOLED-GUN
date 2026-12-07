@@ -129,15 +129,15 @@ Open the LAN HTTPS address printed by Vite, trust the development certificate, a
 
 ### ESP32-S3 firmware
 
-The target is the Waveshare **ESP32-S3-Touch-AMOLED-2.16** (CO5300 480 × 480 AMOLED, CST9220 touch, QMI8658 six-axis IMU, ES8311 audio, AXP2101 PMIC, 8 MB PSRAM / 16 MB flash). The flashable package is in [`deliverables/ESP32-S3-Touch-AMOLED-2.16/`](deliverables/ESP32-S3-Touch-AMOLED-2.16/README.md):
+The target is the Waveshare **ESP32-S3-Touch-AMOLED-2.16** (CO5300 480 × 480 AMOLED, CST9220 touch, QMI8658 six-axis IMU, ES8311 audio, AXP2101 PMIC, 8 MB PSRAM / 16 MB flash). The flashable package is in [`deliverables/ESP32-S3-Touch-AMOLED-2.16/`](deliverables/ESP32-S3-Touch-AMOLED-2.16/README.md), including a single-file merged binary for one-click flashing at `0x0` (via CLI or GUI tools such as Espressif Flash Download Tool / Web ESPTool):
 
 ```sh
 python -m esptool --chip esp32s3 --port COM4 --baud 921600 \
   write_flash --flash_mode dio --flash_size 16MB --flash_freq 80m \
-  0x0 bootloader.bin 0x8000 partition-table.bin 0x20000 exhibit-app.bin
+  0x0 ESP32-S3-Touch-AMOLED-2.16-merged.bin
 ```
 
-> Replace `COM4` with your port. The partition table expands the application partition to `0xFE0000` and **must be flashed together with the app**; flashing the app alone fails for lack of space.
+> Replace `COM4` with your port. If flashing separate files instead, flash `0x0 bootloader.bin`, `0x8000 partition-table.bin`, and `0x20000 exhibit-app.bin` together (the partition table expands the application partition to `0xFE0000`; flashing the app alone fails for lack of space).
 
 Build from source (ESP-IDF 5.5.3):
 

@@ -8,6 +8,7 @@
 
 | 文件 | 大小（字节） | SHA-256 |
 | --- | ---: | --- |
+| `ESP32-S3-Touch-AMOLED-2.16-merged.bin` | 16,651,200 | `b5ea7881e2612a8011507032f6d0a2c89ce8be38156c9a8daf354dbd5890981b` |
 | `exhibit-app.bin` | 16,520,128 | `f5a8522f37e6d82db2932575b9331894b10f955f59138cd7353d7fc1317c8642` |
 | `partition-table.bin` | 3,072 | `7b3a4ce6b483d89512249e78531afe72a5ebc20e6c6fb977b923138effc8c048` |
 | `bootloader.bin` | 22,272 | `ef42c9f5834afccec66ad46a422b9e7404e26c2b87fa8c09a270be95c048ca3f` |
@@ -19,6 +20,14 @@
 ## 烧录
 
 设备经 USB 连接后（本机为 COM4）：
+
+**单文件一键烧录（推荐）**——已合并引导、分区表与应用，命令行或图形化烧录工具（乐鑫 Flash Download Tool / Web ESPTool 等）直接选择该文件烧录到 `0x0` 即可：
+
+```
+python -m esptool --chip esp32s3 --port COM4 --baud 921600 write_flash --flash_mode dio --flash_size 16MB --flash_freq 80m 0x0 ESP32-S3-Touch-AMOLED-2.16-merged.bin
+```
+
+**分文件烧录（备选）**：
 
 ```
 python -m esptool --chip esp32s3 --port COM4 --baud 921600 write_flash --flash_mode dio --flash_size 16MB --flash_freq 80m 0x0 bootloader.bin 0x8000 partition-table.bin 0x20000 exhibit-app.bin

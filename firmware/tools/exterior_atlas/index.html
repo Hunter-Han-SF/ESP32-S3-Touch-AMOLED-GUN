@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Exterior atlas exporter</title>
+  <style>
+    #exporter { width: min(100%, 540px); margin: 3rem auto; padding: 0 1.25rem; font: 1rem/1.5 system-ui, sans-serif; }
+    #exporter h1 { font-size: 1.6rem; }
+    #exporter button { margin: 1rem 0; padding: .6rem 1rem; border-radius: 5px; background: #efd0a3; color: #211c16; }
+    #exporter button:disabled { opacity: .55; }
+    #preview, #progress { display: block; width: 100%; margin-bottom: .6rem; }
+    #preview { height: auto; background: #292d2d; }
+    #status { display: block; overflow-wrap: anywhere; }
+    #world, #palette { position: fixed; top: 0; left: -3000px; pointer-events: none; }
+    #palette { visibility: hidden; width: 480px; }
+  </style>
+</head>
+<body>
+  <main id="exporter">
+    <h1>Exterior atlas exporter</h1>
+    <button type="button" id="export" disabled>Export exterior atlas</button>
+    <canvas id="preview" width="480" height="320" aria-label="Current exterior frame"></canvas>
+    <progress id="progress" value="0" max="1" aria-label="Captured frames"></progress>
+    <output id="status" role="status">Loading exporter…</output>
+  </main>
+  <div id="world" aria-hidden="true"></div>
+  <div id="palette" class="screen" aria-hidden="true"></div>
+  <script type="module" src="./render.ts"></script>
+</body>
+</html>

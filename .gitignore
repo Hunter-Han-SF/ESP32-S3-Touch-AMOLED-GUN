@@ -1,0 +1,33 @@
+# ZCode local session state
+.zcode/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Web
+web/node_modules/
+web/dist/
+
+# ESP-IDF build output and managed dependencies
+firmware/build/*
+!firmware/build/host_test/
+firmware/build/host_test/*
+!firmware/build/host_test/*.c
+!firmware/build/host_test/*.h
+!firmware/build/host_test/*.py
+!firmware/build/host_test/*.sh
+!firmware/build/host_test/stubs/
+firmware/managed_components/
+
+# Keep host-test stub headers
+!firmware/build/host_test/stubs/
+firmware/build/host_test/stubs/*
+!firmware/build/host_test/stubs/*.h
+!firmware/build/host_test/stubs/freertos/
+firmware/build/host_test/stubs/freertos/*
+!firmware/build/host_test/stubs/freertos/*.h
+
+# OS clutter
+.DS_Store
+Thumbs.db

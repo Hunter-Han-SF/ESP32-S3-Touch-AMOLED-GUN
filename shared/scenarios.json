@@ -1,0 +1,8 @@
+[
+  {"id":"W03-normal","model":2,"balance":2,"steps":[[0,"refill",2],[400,"sync",2],[780,"sync","full"],[1300,"sync","full"]],"cues":["transfer","dock"]},
+  {"id":"W03-cancel","model":2,"balance":2,"steps":[[0,"refill",2],[430,"toggleMode",2],[900,"sync",2],[910,"toggleMode",2]],"cues":["transfer","spread","close"]},
+  {"id":"W04-full","model":3,"balance":2,"steps":[[0,"refill",2],[349,"sync",2],[350,"sync",3],[595,"sync",4],[840,"sync",5],[1085,"sync",6],[1385,"sync",6]],"cues":["transfer","slot","slot","slot","slot","settle"]},
+  {"id":"W04-resume","model":3,"balance":2,"steps":[[0,"refill",2],[595,"sync",4],[651,"toggleMode",4],[900,"sync",4],[920,"toggleMode",4],[1000,"refill",4],[1350,"sync",5],[1595,"sync",6],[1895,"sync",6]],"cues":["transfer","slot","slot","spread","close","transfer","slot","slot","settle"]},
+  {"id":"W05-sleep","model":3,"balance":2,"steps":[[0,"refill",2],[350,"sync",3],[530,"togglePower",3],[950,"sync",3],[990,"togglePower",3],[1100,"tap",2]],"cues":["transfer","slot","pulse"]},
+  {"id":"W05-full-and-empty","model":3,"balance":6,"steps":[[0,"refill",6],[30,"tap",6],[430,"sync",6],[470,"tap",5],[590,"tap",4],[640,"tap",3],[700,"tap",2],[750,"tap",1],[890,"tap",0],[900,"tap",0]],"cues":["full","pulse","pulse","pulse","pulse","pulse","pulse","empty"]}
+]

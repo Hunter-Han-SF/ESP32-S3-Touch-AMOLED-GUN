@@ -1,6 +1,6 @@
 <div align="center">
 
-# Motion Exhibit
+# Hot-Weapon Wooden Fish — The Wooden Fish of a New Era
 
 **ESP32-S3 Touch AMOLED · Interactive Firearm Display**
 
@@ -12,13 +12,13 @@ Four procedurally built firearms · Two reload mechanics · A 480 × 480 two-pag
 ![Platform](https://img.shields.io/badge/platform-ESP32--S3-e7352c)
 ![Web](https://img.shields.io/badge/web-Three.js%20%2B%20Vite-1e90ff)
 
-<img src="docs/acceptance/selector-ui/t1-desktop-selector.png" width="920" alt="Motion Exhibit web simulator with the device screen, model catalog, simulated turntable and BOOT / PWR / KEY buttons">
+<img src="docs/acceptance/selector-ui/t1-desktop-selector.png" width="920" alt="Hot-Weapon Wooden Fish web simulator with the device screen, model catalog, simulated turntable and BOOT / PWR / KEY buttons">
 
 *Web simulator: device screen, model catalog, simulated turntable, and BOOT / PWR / KEY buttons*
 
 </div>
 
-Motion Exhibit is an interactive firearm display for a 2.16-inch, 480 × 480 AMOLED touchscreen. Four exhibits — a Desert Eagle, a Glock 17, a 1911, and a Colt Python revolver — can be fired with a tap, played with by dragging, reloaded, pulled apart into a floating exploded view, and orbited a full 360° by turning the device.
+Hot-Weapon Wooden Fish is an interactive firearm display for a 2.16-inch, 480 × 480 AMOLED touchscreen. Four exhibits — a Desert Eagle, a Glock 17, a 1911, and a Colt Python revolver — can be fired with a tap, played with by dragging, reloaded, pulled apart into a floating exploded view, and orbited a full 360° by turning the device.
 
 The project ships both a **web simulator** and **ESP32-S3 firmware**. Both targets share the same models, parameters, state machine, and acceptance fixtures. The firmware is not a simplified port: the page's Three.js scene is baked frame by frame at 480 × 320 into 1,468 JPEG atlas records, and a state machine aligned field-by-field with the web app selects frames on the device. Across 392 matched web/device frames, PSNR is **37.69–38.44 dB**.
 

@@ -1,6 +1,6 @@
 <div align="center">
 
-# 随动展台
+# 热武器木鱼-新时代的木鱼
 
 **ESP32-S3 Touch AMOLED · 互动枪械展台**
 
@@ -12,13 +12,13 @@
 ![Platform](https://img.shields.io/badge/platform-ESP32--S3-e7352c)
 ![Web](https://img.shields.io/badge/web-Three.js%20%2B%20Vite-1e90ff)
 
-<img src="docs/acceptance/selector-ui/t1-desktop-selector.png" width="920" alt="随动展台网页模拟器：设备画面、型号目录、模拟转板与 BOOT / PWR / KEY 三键">
+<img src="docs/acceptance/selector-ui/t1-desktop-selector.png" width="920" alt="热武器木鱼网页模拟器：设备画面、型号目录、模拟转板与 BOOT / PWR / KEY 三键">
 
 *网页模拟器：设备画面、型号目录、模拟转板与 BOOT / PWR / KEY 三键*
 
 </div>
 
-随动展台是一套运行在 2.16 英寸 480 × 480 AMOLED 触摸屏上的互动枪械展台。沙漠之鹰、Glock 17、1911 与左轮（Colt Python）四款展品都可以点按开火、拖动把玩、换弹、拆成悬浮爆炸视图，并跟随设备姿态 360° 环视。
+热武器木鱼是一套运行在 2.16 英寸 480 × 480 AMOLED 触摸屏上的互动枪械展台。沙漠之鹰、Glock 17、1911 与左轮（Colt Python）四款展品都可以点按开火、拖动把玩、换弹、拆成悬浮爆炸视图，并跟随设备姿态 360° 环视。
 
 项目同时提供**网页模拟器**与 **ESP32-S3 实机固件**。两端共享同一套模型、参数、状态机和验收样例；固件画面不是另做的简化版，而是把网页的 Three.js 场景按 480 × 320 逐帧烘焙成 1,468 条 JPEG 图集，再由与网页逐字段对齐的状态机取帧显示。实机与网页的 392 幅对照画面 PSNR 为 **37.69–38.44 dB**。
 

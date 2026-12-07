@@ -31,7 +31,7 @@ The project ships both a **web simulator** and **ESP32-S3 firmware**. Both targe
 
 **What changed this round (Dec 2026)**
 
-- All four firearms are now standalone procedural CAD exhibits with embedded PBR textures. The silver Desert Eagle close-up model alone has 37,066 triangles and 9 embedded textures.
+- All four firearms are now standalone procedural CAD exhibits with embedded PBR textures.
 - The web app gained a model selector, model catalog, simulated turntable, large-view mode, phone motion entry point, and per-model ammo and shot counts.
 - The firmware uses a `0xFE0000` application partition and a 480 × 320 JPEG atlas: 1,468 records (about 15.28 MB) fit into 16 MB of flash, with roughly 123 KB left.
 - Verification now covers a 32/32 boot self-test, 392 matched web/device frames, 889 + 332 host tests, and a full decode of all 1,468 JPEGs.
@@ -77,13 +77,9 @@ One press-to-release consumes exactly one gesture: a horizontal drag never spend
 
 ## Screens
 
-**Four exhibits, two modes**
+**Interactive mode and exploded view**
 
 <img src="docs/acceptance/model-art-live.jpg" width="920" alt="The 1911 in interactive mode and the revolver in exploded view">
-
-**Silver Desert Eagle close-up**
-
-<img src="docs/acceptance/silver-desert-eagle-views.jpg" width="920" alt="Silver Desert Eagle in side, oblique, and five-part exploded views">
 
 **Firing, frame by frame: web vs. device**
 
